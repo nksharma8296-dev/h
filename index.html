@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Shaznay ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:Arial;
+  overflow:hidden;
+  background:url('bg1.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Pages */
+.page{
+  display:none;
+  width:100%;
+  height:100%;
+  justify-content:center;
+  align-items:center;
+}
+
+.page.active{
+  display:flex;
+}
+
+/* Card */
+.card{
+  background:rgba(0,0,0,0.5);
+  padding:25px;
+  border-radius:25px;
+  width:330px;
+  text-align:center;
+  color:white;
+}
+
+/* Teddy */
+.teddy{
+  font-size:70px;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+/* Buttons */
+button{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:hotpink;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.btn2{
+  width:45%;
+  display:inline-block;
+}
+
+/* Message Cover */
+.cover{
+  background:pink;
+  color:#b0005a;
+  padding:15px;
+  border-radius:15px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.message{
+  display:none;
+  margin-top:10px;
+  background:white;
+  color:black;
+  padding:12px;
+  border-radius:10px;
+}
+
+/* Memories */
+.photos{
+  display:flex;
+  justify-content:space-between;
+  margin:10px 0;
+}
+
+.photos img{
+  width:90px;
+  height:90px;
+  border-radius:10px;
+  object-fit:cover;
+  border:2px solid white;
+}
+
+/* Butterflies */
+.butterfly{
+  position:fixed;
+  font-size:22px;
+  animation:fly 8s linear infinite;
+}
+
+@keyframes fly{
+  from{left:-40px; top:90%;}
+  to{left:110%; top:10%;}
+}
+</style>
+</head>
+
+<body onclick="changeBg(); startMusic();">
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Butterflies -->
+<div class="butterfly" style="animation-delay:0s">🦋</div>
+<div class="butterfly" style="animation-delay:2s">🦋</div>
+<div class="butterfly" style="animation-delay:4s">🦋</div>
+
+<!-- Page 1 -->
+<div class="page active" id="p1">
+<div class="card">
+<div class="teddy">🧸</div>
+<h2>Welcome Shaznay Princess ❤️</h2>
+<p>This is only for you 😘</p>
+<button onclick="nextPage(2)">Next ➡️</button>
+</div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="p2">
+<div class="card">
+<h2>💌 Special Message</h2>
+
+<div class="cover" onclick="openMsg()">
+Click to Open Message 💖
+</div>
+
+<div class="message" id="msgBox">
+You are my happiness ❤️  
+I will always love you 😘
+</div>
+
+<button onclick="nextPage(3)">Next ➡️</button>
+</div>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="p3">
+<div class="card">
+
+<h2>📸 Our Memories</h2>
+
+<div class="photos">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+<p>Forever Together 💕</p>
+
+<button onclick="nextPage(4)">Next ➡️</button>
+</div>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="p4">
+<div class="card">
+
+<div class="teddy">🧸</div>
+
+<h2>Thanks ❤️</h2>
+
+<p>
+I am really sorry for last night 😔  
+Please forgive me 🙏
+</p>
+
+<button class="btn2" onclick="yes()">Yes 💖</button>
+<button class="btn2" onclick="no()">No 😢</button>
+
+<div id="reply"></div>
+
+</div>
+</div>
+
+<script>
+
+let bgs=["bg1.jpg","bg2.jpg","bg3.jpg"];
+let bg=0;
+let started=false;
+
+function changeBg(){
+ document.body.style.background=
+ "url('"+bgs[bg]+"') center/cover no-repeat";
+ bg=(bg+1)%bgs.length;
+}
+
+function startMusic(){
+ if(!started){
+  document.getElementById("music").play();
+  started=true;
+ }
+}
+
+function nextPage(n){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById("p"+n).classList.add("active");
+}
+
+function openMsg(){
+ document.getElementById("msgBox").style.display="block";
+}
+
+function yes(){
+ document.getElementById("reply").innerHTML=
+ "<p>Thank You My Love 😍💖 I Promise I Will Never Hurt You ❤️</p>";
+}
+
+function no(){
+ document.getElementById("reply").innerHTML=
+ "<p>Please forgive me 😢 I Really Love You ❤️🙏</p>";
+}
+
+</script>
+
+</body>
+</html>
